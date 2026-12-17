@@ -1,73 +1,71 @@
-# Welcome to your Lovable project
+# Sanda — Frontend
 
-## Project info
+React and TypeScript single-page application for the Sanda jobs and workforce platform.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This repository contains the client-side application. It is not the VMware-based private-cloud lab; that infrastructure lab is a separate project.
 
-## How can I edit this code?
+## Application Areas
 
-There are several ways of editing your application.
+The current application routes and source structure include:
 
-**Use Lovable**
+- Authentication: registration, login, email verification, OTP, and password recovery.
+- Jobs: browse jobs, view details, post and edit jobs, manage employer listings, and review applicants.
+- Worker workflows: assigned jobs, job details, and QR-based attendance flows.
+- Platform features: profiles, chat, notifications, ratings, wallet, and account verification.
+- Administration: user, job, report, wallet, and chat-management screens.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Availability of an individual screen does not imply that every backend integration is deployed or production-tested.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+- React, TypeScript, and Vite
+- React Router
+- TanStack Query and Axios
+- Tailwind CSS and shadcn/ui-style components
+- Socket.IO client
+- Vitest, Testing Library, and Playwright configuration
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Requirements
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js 20 or later
+- npm
 
-Follow these steps:
+## Local Development
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+git clone https://github.com/Saeedaly22/frontend-sanda.git
+cd frontend-sanda
+npm ci
+cp .env.example .env
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Set the API and WebSocket endpoints in `.env`, then run:
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application reads these Vite environment variables:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Backend API base URL |
+| `VITE_WS_URL` | WebSocket server URL |
 
-**Use GitHub Codespaces**
+Use the appropriate development or staging endpoints for your environment. Values prefixed with `VITE_` are bundled into browser-side code and must never contain passwords, private keys, or server-side secrets.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Quality Checks
 
-## What technologies are used for this project?
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-This project is built with:
+GitHub Actions runs linting, tests, and a production build on pushes and pull requests targeting `main` or `master`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Repository Notes
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Keep local environment files out of commits. Use `.env.example` as the template.
+- Do not commit credentials, private API keys, or production secrets.
+- Configure the backend separately; this repository contains the frontend application.
